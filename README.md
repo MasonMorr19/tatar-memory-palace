@@ -17,6 +17,32 @@ Listening (text-to-speech) and speaking (speech recognition) work best in **Chro
 
 ---
 
+## The Obsidian vault is the database (December 2026)
+
+`Tatar Vault/` is now the master copy, the same way the TAHANAN Vault feeds *Diwa ng Tahanan*.
+Open the folder in Obsidian as a vault. Start at **00 Учак** (the hearth): it lists the walk, station by station.
+
+| Folder | One note per | Named by |
+|---|---|---|
+| `verbs/` | verb (129) | infinitive |
+| `nouns/` | noun (230) | the word |
+| `expressions/` | line, idiom, doubt word… (111) | the Tatar text |
+| `media/` | lecture, book, poem, image (7) | title |
+| `loci/` | palace station (33) | locus; links to its words and back to the hearth |
+| `_data/` | the rest: hearth rings and cities, knowledge decks, Verb Lab lists, collocations, meta | a ```json block |
+
+A note's fields are its **Properties**, one per line, written as JSON so lists and nested parts
+(the seal, listen/speak prompts) survive. Write your own thoughts under **## My notes**: the tools
+never touch that part. Then:
+
+```
+python tools/vault.py build    # vault -> tatar_db.json -> the const DB line in index.html
+python tools/vault.py check    # is the app up to date with the vault? (CI runs this)
+python tools/vault.py export   # tatar_db.json -> vault, if you edited the JSON directly
+```
+
+Building from the untouched vault gives back the database byte for byte (tested in `tests/test_vault.py`).
+
 ## Layout
 
 ```
